@@ -1,5 +1,7 @@
-python
 FastAPI
 scikit-learn
 pandas
 uvicorn
+joblib
+numpy
+pydantic
