@@ -31,5 +31,5 @@ def datainsert(x:datascience):      #X=PARAMETER THAT RECEIVING INCOMING DATA
 
     return {
 
-        "Your marks is" : marks,
+        "Your marks is" : float(marks[0])
     }
