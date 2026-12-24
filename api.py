@@ -1,10 +1,19 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel  # STRUCTURE DEFINE AND VALIDATION
 import joblib
 
 #STORE - QUESTION:STR ,ANSWER , APPROVE, SALARY //STRUCTURE 
 
 app=FastAPI() #INITIALIZATION OF FASTAPI CLASS - TO USE CLASS METHOD
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 model = joblib.load("linearmodel.pkl")  #JOBLIB LIBRARY USED FOR SAVE AND LOAD ML MODELS
                                         #WE DON'T WANT TO TRAIN MODEL EVERYTIME
