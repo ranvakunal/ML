@@ -1,9 +1,29 @@
 import axios from "axios";
 
-const rawBaseUrl =
-  import.meta.env.VITE_API_URL || "https://ml-6b5z.onrender.com";
+const DEFAULT_API_URL = "https://ml-6b5z.onrender.com";
 
-export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, "");
+function normalizeApiBaseUrl(rawUrl) {
+  if (typeof rawUrl !== "string") {
+    return DEFAULT_API_URL;
+  }
+
+  // Handle accidental markdown brackets, quotes, or whitespace in env vars
+  const urlMatch = rawUrl.trim().match(/https?:\/\/[^\s"'`<>\]\)]+/i);
+  const candidate = (urlMatch ? urlMatch[0] : rawUrl.trim()).replace(/\/+$/, "");
+
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return candidate;
+    }
+  } catch {
+    return DEFAULT_API_URL;
+  }
+
+  return DEFAULT_API_URL;
+}
+
+export const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
